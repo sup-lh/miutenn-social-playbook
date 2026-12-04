@@ -21,10 +21,10 @@
   <img src="assets/readme/section-loop.svg" width="100%" alt="01 · 一图看懂 2.5D 全链路闭环" />
 </p>
 
-把整个社媒自动化增长系统绘制为一台 **2.5D 等轴测精密测试台**（本地运行网站即可点击工位或按 `← / →` 交互联动滑块与 `$10→$50` 预算表盘指针）：
+把整个社媒自动化增长系统绘制为一座 **2.5D 立体等轴测微缩闭环场景**（本地运行网站即可悬浮/点击任意工位或按 `← / →` 联动闭环流向光点与工位详解）：
 
 <p align="center">
-  <img src="assets/readme/closed-loop-25d.png" width="100%" alt="Miutenn 2.5D 等轴测全链路闭环装置图：从 01 DRIVE 素材仓经 02 FEISHU 飞书4表中台与 03 WORKER 新加坡双发网关进入 04 RACE 四素材 10 到 50 美元赛马拨盘，最后双线数据回流闭环" />
+  <img src="assets/readme/closed-loop-25d.png" width="100%" alt="Miutenn 2.5D 立体等轴测全链路闭环微缩场景：01 Google Drive 胶片素材仓 → 02 飞书 4 表磨砂玻璃中台 → 03 新加坡炭黑云端双发主机 → 04 四素材 10 到 50 美元赛马柱与发光玻璃展示柜落地页 → 05 双色光纤数据回流与爆款裂变" />
 </p>
 
 | 工位 | 模块代号 | 业务职责与核心动作 | 关键工程边界与护栏 |
@@ -45,7 +45,7 @@
   <img src="assets/readme/site-showcase.png" width="100%" alt="Miutenn Social Loop 交互式瑞士网格纸编辑体网站首屏预览" />
 </p>
 
-- **交互式 2.5D 闭环装置 (`#apparatus`)**：支持点击图中工位、底部 5 节点索引条或键盘 `← / → / 1–5`，实时驱动高亮素材滑块沿闭合导轨滑行并带动 `$10→$50` 预算表盘指针阻尼偏转。
+- **交互式 2.5D 闭环场景 (`#apparatus`)**：支持悬浮或点击图中 5 座立体工位、底部节点条或键盘 `← / → / 1–5`，实时联动顺时针光流脉冲与逐工位业务详解。
 - **原位点亮交互体验**：点击 Hero 区策展小人或玻璃展示柜可即时切换柜内暖光 LED；下方 4 大闭环章节支持右侧无背景渗漏滚动抽屉查阅完整接口与落地方案。
 - **全端零溢出适配**：严格覆盖 `360px / 390px / 744px / 820px / 1440px` 五端断点，移动端保留 100% 原生惯性滚动。
 
@@ -140,7 +140,7 @@ miutenn-social-playbook/
 ├── docs/
 │   └── meta-api-reference.md       # 脱敏版 Meta Graph & Marketing API v25.0 接口手册
 ├── src/
-│   ├── iso/                        # 2.5D 等轴测渲染内核 (iso-kit) 与闭环测试台几何模型
+│   ├── assets/                     # 2.5D 立体等轴测闭环微缩场景底图
 │   ├── components/                 # ClosedLoopIsoSection / HeroStage / LoopWorks / Drawer
 │   ├── data/playbookData.ts        # 结构化复盘数据与脱敏资产台账
 │   └── visuals/DrawerVisuals.tsx   # 抽屉内嵌高精度示意图

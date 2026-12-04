@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./iso/iso.css";
 
 :root {
   /* Paper & Surfaces */
@@ -271,7 +270,9 @@ body {
   .hero-butter-accent::after,
   .pen-stroke,
   .scene-wire-active,
-  .scene-reel-spin {
+  .scene-reel-spin,
+  .diorama-rail-flow,
+  .diorama-rail-flow-slow {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     transform: none !important;
@@ -279,72 +280,16 @@ body {
   }
 }
 
-/* Swiss Paper Editorial Harmonized 2.5D Isometric Plate Theme */
-.iso-swiss[data-theme="light"] {
-  --anatomy-page: #fdfdfb;
-  --anatomy-card: #fdfdfb;
-  --anatomy-paper: #fdfdfb;
-  --anatomy-face: #fff8dc;
-  --anatomy-top: #ffffff;
-  --anatomy-shade-0: #deddd6;
-  --anatomy-shade-1: #e7e6e0;
-  --anatomy-shade-2: #f0efe9;
-  --anatomy-shade-3: #f7f6f1;
-  --anatomy-lit-top: #ffe382;
-  --anatomy-lit-shade: #f1cf65;
-  --anatomy-hi: #141414;
-  --anatomy-mid: #6e6e6b;
-  --anatomy-lo: #b4b3ad;
-  --anatomy-faint: #dcdbd4;
-  --anatomy-lit: #ff6b1a;
-  --anatomy-halo: #7a786e;
-  --anatomy-halo-opacity: 0.22;
-  --anatomy-dot: #262624;
-  --anatomy-text: #4a4a4a;
-  --anatomy-strong: #141414;
-  --anatomy-muted: #767676;
-  --anatomy-weight: 0.72px;
+@keyframes dioramaFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
 }
 
-.iso-swiss .iso-figure {
-  margin: 0;
+.diorama-rail-flow {
+  animation: dioramaFlow 1.8s linear infinite;
 }
 
-.iso-swiss .iso-plate {
-  padding: 46px 18px 48px;
-  background: var(--anatomy-card);
-  box-shadow: 0 0 0 1px rgba(20, 20, 20, 0.16);
-}
-
-.iso-swiss .iso-plate-corner[data-corner="readout"] {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.iso-swiss .iso-legend {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-@media (max-width: 560px) {
-  .iso-swiss .iso-plate {
-    padding: 44px 8px 66px;
-  }
-  .iso-swiss .iso-plate-corners {
-    inset: 14px 12px;
-  }
-  .iso-swiss .iso-plate-corner {
-    font-size: 9.5px;
-  }
-  .iso-swiss .iso-plate-corner[data-corner="hint"] {
-    bottom: 18px;
-  }
-  .iso-swiss .iso-plate-corner[data-corner="readout"] {
-    left: 0;
-    right: auto;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+.diorama-rail-flow-slow {
+  animation: dioramaFlow 2.6s linear infinite;
 }
