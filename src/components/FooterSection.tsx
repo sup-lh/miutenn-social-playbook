@@ -44,12 +44,12 @@ export default function FooterSection() {
               {copied ? '✓ 已复制 API 自检 curl 命令' : '复制 Meta v25.0 连通自检命令'}
             </button>
             <a
-              href="https://gws6dufn1cm.feishu.cn/docx/FuUad459loDn6ax825WctuBhndb"
+              href="https://github.com/sup-lh/miutenn-social-playbook/blob/main/docs/meta-api-reference.md"
               target="_blank"
               rel="noreferrer"
               className="cursor-target font-mono-editorial text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
             >
-              飞书协作说明文档 ↗
+              Meta API 接口手册 ↗
             </a>
             <a
               href="https://github.com/sup-lh/miutenn-social-playbook"

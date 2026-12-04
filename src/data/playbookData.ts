@@ -87,7 +87,7 @@ export const LOOP_ITEMS: LoopItem[] = [
       '**零明文秘钥纪律**：所有账号密码、32 位 TOTP 种子与 `EAA...` 永不过期口令仅存于服务端 `.env` 与私密密码管理器，严禁落入代码库与共享文档。',
     ],
     pitfalls: [
-      '采购号 `dropinboxes.com` 独立域名无法直连，实际寄宿在 `fviainboxes.com` 的下拉后缀选项内。',
+      '部分临时辅助收码后缀独立域名无法直连，需通过主收码平台的后缀下拉选项切换收取。',
       'Meta 官方 BM 邀请邮件默认落入 Outlook 的 **Other** 栏而非 Focused 栏，极易误判未收到。',
       '海外采购号全程必须锁死单一新加坡节点与同一浏览器指纹；一旦跨区跳回国内 IP，极易触发 BM 冷却拦截。',
     ],
@@ -182,7 +182,7 @@ export const CHRONICLE_TIMELINE: TimelineEntry[] = [
     date: '11.30',
     phase: '账号破冰',
     title: '解码采购号 6 段资料结构，独立解开 2FA 密钥卡点',
-    detail: '从原始资料中识别出 32 位 Base32 TOTP 密钥与临时辅助收码域，通过 `fviainboxes` 拿到微软安全码成功登录绑定邮箱。',
+    detail: '从原始资料中识别出 32 位 Base32 TOTP 密钥与临时辅助收码域，通过辅助收码箱拿到微软安全码成功登录绑定邮箱。',
     outcome: '打通个人号与邮箱链路',
   },
   {
@@ -203,7 +203,7 @@ export const CHRONICLE_TIMELINE: TimelineEntry[] = [
     date: '12.04 夕',
     phase: '全线验通',
     title: '老号一举通关 BM，Meta v25.0 全部 10 项 API 实测绿灯',
-    detail: '切高权重老号经 `fviainboxes` 下拉切换 `dropinboxes` 极速通关；建 `Miutenn Auto Ops` 应用与 `Employee` 系统用户拿到永不过期 Token，实测拉通 FB/IG/Ads/Pixel 全量活数据。',
+    detail: '切高权重老号经辅助收码箱极速通关；建 `Miutenn Auto Ops` 应用与 `Employee` 系统用户拿到永不过期 Token，实测拉通 FB/IG/Ads/Pixel 全量活数据。',
     outcome: 'API 底座 100% 就绪',
   },
 ]
@@ -227,10 +227,10 @@ export const PLATFORM_LEDGER: PlatformLedgerRow[] = [
   },
   {
     layer: '验证层',
-    name: 'Outlook 与临时收码箱',
-    domain: 'outlook.live.com · fviainboxes.com',
+    name: 'Outlook 与辅助收码箱',
+    domain: 'outlook.live.com · 临时收码服务',
     href: 'https://outlook.live.com/',
-    role: '接收 BM 邀请邮件（Other 栏）及微软登录校验码（支持下拉切 dropinboxes）',
+    role: '接收 BM 邀请邮件（Other 栏）及微软登录校验码（隐私收码域已脱敏）',
     status: '校验已全通',
   },
   {
@@ -261,16 +261,16 @@ export const PLATFORM_LEDGER: PlatformLedgerRow[] = [
     layer: '素材层',
     name: 'Google Drive 上游成片库',
     domain: 'drive.google.com',
-    href: 'https://drive.google.com/drive/folders/1f55l6LDxZWEAXrTQhdql4ocq3AnkLYPU?usp=sharing',
-    role: '`GrokBot视频交付` 按日交付英文展示柜成片（自动过滤 muted）',
+    href: 'https://drive.google.com/',
+    role: '上游按日交付英文展示柜成片（自动过滤 muted；真实共享目录 ID 已脱敏）',
     status: '已开放访问',
   },
   {
     layer: '中控层',
     name: '飞书多维表格 + WordPress 独立站',
     domain: 'feishu.cn · WordPress Pixel',
-    href: 'https://gws6dufn1cm.feishu.cn/docx/FuUad459loDn6ax825WctuBhndb',
-    role: '飞书承载每周预审与双线赛马看板；WordPress 承接 Pixel 埋点与 8 品转化页',
+    href: 'https://www.feishu.cn/',
+    role: '飞书承载每周预审与双线赛马看板；WordPress 承接 Pixel 埋点与 8 品转化页（企业租户链接已脱敏）',
     status: '架构已定版',
   },
 ]
