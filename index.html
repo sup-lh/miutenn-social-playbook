@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Miutenn 海外社媒自动化与投流赛马全链路工程手册：背景、权限破局、自然流日更、4 素材赛马与飞书多维表格中控架构。"
+    />
+    <title>Miutenn Social Loop — 海外社媒自动化与投流赛马全链路手册</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      #curtain-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: linear-gradient(180deg, #f9f8f3 0%, #f4f2ea 100%);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #curtain-boot {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="curtain-boot" aria-hidden="true"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
