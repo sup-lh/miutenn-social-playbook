@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 112" width="1200" height="112" role="img" aria-labelledby="s2-title s2-desc">
+  <title id="s2-title">02 · 四大核心闭环与 Meta v25.0 实测底座</title>
+  <desc id="s2-desc">章节标题横幅：介绍四大业务工程闭环与已跑通的 Meta Graph 与 Marketing API v25.0 实测资产清单。</desc>
+  <defs>
+    <pattern id="g2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141414" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="1196" height="108" rx="10" fill="#FDFDFB" stroke="#141414" stroke-opacity="0.15" stroke-width="1.4"/>
+  <rect x="2" y="2" width="1196" height="108" rx="10" fill="url(#g2)"/>
+  <rect x="34" y="30" width="52" height="52" rx="8" fill="#FFE382" stroke="#141414" stroke-width="1.5"/>
+  <text x="60" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#141414">02</text>
+  <text x="108" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#141414">四大核心闭环与 Meta v25.0 实测底座</text>
+  <text x="108" y="84" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" fill="#4A4A4A">10/10 权限绿灯、永不过期系统令牌、飞书 4 表架构与 8 款广告落地页转化路径</text>
+  <text x="1164" y="63" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#767676">10/10 SCOPES GREEN</text>
+</svg>

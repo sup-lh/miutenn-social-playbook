@@ -7,11 +7,13 @@ import { PageCurtainLoader } from './components/PageCurtainLoader'
 import { PlaybookSignature2D } from './components/PlaybookSignature2D'
 import { HeroStage } from './components/HeroStage'
 
+const loadClosedLoopIso = () => import('./components/ClosedLoopIsoSection')
 const loadLoopWorks = () => import('./components/LoopWorksSection')
 const loadChronicle = () => import('./components/ChronicleSection')
 const loadFooter = () => import('./components/FooterSection')
 const loadDrawer = () => import('./components/DetailDrawer')
 
+const ClosedLoopIsoSection = lazy(loadClosedLoopIso)
 const LoopWorksSection = lazy(loadLoopWorks)
 const ChronicleSection = lazy(loadChronicle)
 const FooterSection = lazy(loadFooter)
@@ -28,7 +30,14 @@ export default function App() {
 
   // Real lazy chunks promise driving adaptive preloader progress
   const lazyChunksPromise = useMemo(
-    () => Promise.all([loadLoopWorks(), loadChronicle(), loadFooter(), loadDrawer()]),
+    () =>
+      Promise.all([
+        loadClosedLoopIso(),
+        loadLoopWorks(),
+        loadChronicle(),
+        loadFooter(),
+        loadDrawer(),
+      ]),
     [],
   )
 
@@ -132,16 +141,16 @@ export default function App() {
 
           <nav
             aria-label="页面导航"
-            className="pointer-events-auto flex items-center gap-3.5 sm:gap-5 font-mono-editorial text-[12px] text-[var(--ink-muted)]"
+            className="pointer-events-auto flex items-center gap-3 sm:gap-5 font-mono-editorial text-[12px] text-[var(--ink-muted)]"
           >
+            <a href="#apparatus" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
+              2.5D图
+            </a>
             <a href="#loops" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
               闭环
             </a>
             <a href="#chronicle" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
               编年
-            </a>
-            <a href="#ledger" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
-              网站
             </a>
             <a
               href="https://github.com/sup-lh/miutenn-social-playbook"
@@ -177,6 +186,7 @@ export default function App() {
         <HeroStage revealed={revealed} lampOn={lampOn} onToggleLamp={handleToggleLamp} />
 
         <Suspense fallback={null}>
+          <ClosedLoopIsoSection />
           <LoopWorksSection onSelect={setDrawerItem} />
           <ChronicleSection />
           <FooterSection />
