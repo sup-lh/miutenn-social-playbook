@@ -7,7 +7,11 @@ import { PlaybookSignature2D } from './PlaybookSignature2D'
  * - Click-to-copy sanitized Meta v25.0 health-check command + quick links.
  * - Bottom hairline pairing: left hand-drawn signature watermark vs right minimalist Showroom Skyline SVG.
  */
-export default function FooterSection() {
+interface FooterSectionProps {
+  onOpenApiDrawer: () => void
+}
+
+export default function FooterSection({ onOpenApiDrawer }: FooterSectionProps) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -43,13 +47,20 @@ export default function FooterSection() {
             >
               {copied ? '✓ 已复制 API 自检 curl 命令' : '复制 Meta v25.0 连通自检命令'}
             </button>
+            <button
+              type="button"
+              onClick={onOpenApiDrawer}
+              className="cursor-target font-mono-editorial text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--ember)] transition-colors bg-transparent border-0 cursor-pointer p-0"
+            >
+              站内查阅完整 API 抽屉 →
+            </button>
             <a
               href="https://github.com/sup-lh/miutenn-social-playbook/blob/main/docs/meta-api-reference.md"
               target="_blank"
               rel="noreferrer"
               className="cursor-target font-mono-editorial text-[12.5px] text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
             >
-              Meta API 接口手册 ↗
+              Markdown 接口手册 ↗
             </a>
             <a
               href="https://github.com/sup-lh/miutenn-social-playbook"

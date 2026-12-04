@@ -22,7 +22,7 @@
   <img src="assets/readme/site-showcase.png" width="100%" alt="Miutenn Social Loop 交互式瑞士网格纸编辑体网站首屏预览" />
 </p>
 
-- **原位点亮交互体验**：点击 Hero 区策展小人或玻璃展示柜可即时切换柜内暖光 LED；下方 4 大闭环章节支持右侧无背景渗漏滚动抽屉查阅完整接口与落地方案。
+- **原位点亮交互体验**：点击 Hero 区策展小人或玻璃展示柜可即时切换柜内暖光 LED；下方 4 大闭环章节与 **03 · Meta v25.0 接口手册** 均支持右侧纯白滑出阅读抽屉，按模块查阅并一键复制脱敏 `curl` 模板。
 - **全端零溢出适配**：严格覆盖 `360px / 390px / 744px / 820px / 1440px` 五端断点，移动端保留 100% 原生惯性滚动。
 
 ---
@@ -113,10 +113,10 @@ miutenn-social-playbook/
 │   ├── site-showcase.png
 │   └── section-*.svg
 ├── docs/
-│   └── meta-api-reference.md       # 脱敏版 Meta Graph & Marketing API v25.0 接口手册
+│   └── meta-api-reference.md       # 脱敏版 Meta Graph & Marketing API v25.0 完整接口手册（含实测报告与 3 步开通 SOP）
 ├── src/
-│   ├── components/                 # HeroStage / LoopWorks / Chronicle / DetailDrawer
-│   ├── data/playbookData.ts        # 结构化复盘数据与脱敏资产台账
+│   ├── components/                 # HeroStage / LoopWorks / Chronicle / ApiReference / DetailDrawer / ApiDrawer
+│   ├── data/                       # playbookData.ts（复盘与资产台账）+ apiReferenceData.ts（接口模块与 curl 模板）
 │   └── visuals/DrawerVisuals.tsx   # 抽屉内嵌高精度示意图
 └── README.md
 ```

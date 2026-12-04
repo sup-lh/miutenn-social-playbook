@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import type { LoopItem } from './data/playbookData'
+import { API_MODULES, type ApiModuleSpec } from './data/apiReferenceData'
 import { AmbientDaylight } from './components/AmbientDaylight'
 import { CurvedViewportFrame } from './components/CurvedViewportFrame'
 import { PageCurtainLoader } from './components/PageCurtainLoader'
@@ -9,26 +10,40 @@ import { HeroStage } from './components/HeroStage'
 
 const loadLoopWorks = () => import('./components/LoopWorksSection')
 const loadChronicle = () => import('./components/ChronicleSection')
+const loadApiReference = () => import('./components/ApiReferenceSection')
 const loadFooter = () => import('./components/FooterSection')
 const loadDrawer = () => import('./components/DetailDrawer')
+const loadApiDrawer = () => import('./components/ApiDrawer')
 
 const LoopWorksSection = lazy(loadLoopWorks)
 const ChronicleSection = lazy(loadChronicle)
+const ApiReferenceSection = lazy(loadApiReference)
 const FooterSection = lazy(loadFooter)
 const DetailDrawer = lazy(() => loadDrawer().then((m) => ({ default: m.DetailDrawer })))
+const ApiDrawer = lazy(() => loadApiDrawer().then((m) => ({ default: m.ApiDrawer })))
 
 export default function App() {
   const [revealed, setRevealed] = useState(false)
   const [loaderDone, setLoaderDone] = useState(false)
   const [lampOn, setLampOn] = useState(true)
   const [drawerItem, setDrawerItem] = useState<LoopItem | null>(null)
+  const [apiModule, setApiModule] = useState<ApiModuleSpec | null>(null)
   const [scrollPct, setScrollPct] = useState('00')
 
   const lenisRef = useRef<Lenis | null>(null)
+  const anyDrawerOpen = drawerItem !== null || apiModule !== null
 
   // Real lazy chunks promise driving adaptive preloader progress
   const lazyChunksPromise = useMemo(
-    () => Promise.all([loadLoopWorks(), loadChronicle(), loadFooter(), loadDrawer()]),
+    () =>
+      Promise.all([
+        loadLoopWorks(),
+        loadChronicle(),
+        loadApiReference(),
+        loadFooter(),
+        loadDrawer(),
+        loadApiDrawer(),
+      ]),
     [],
   )
 
@@ -61,26 +76,26 @@ export default function App() {
     }
   }, [])
 
-  // Pause Lenis cleanly while preloader is lifting or reading drawer is open
+  // Pause Lenis cleanly while preloader is lifting or any reading drawer is open
   useEffect(() => {
     const lenis = lenisRef.current
     if (!lenis) return
-    if (drawerItem !== null || !revealed) {
+    if (anyDrawerOpen || !revealed) {
       lenis.stop()
     } else {
       lenis.start()
     }
-  }, [drawerItem, revealed])
+  }, [anyDrawerOpen, revealed])
 
-  // Lock body scroll on mobile/tablet when drawer is open
+  // Lock body scroll on mobile/tablet when any drawer is open
   useEffect(() => {
-    if (!drawerItem) return
+    if (!anyDrawerOpen) return
     const prev = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
     return () => {
       document.documentElement.style.overflow = prev || ''
     }
-  }, [drawerItem])
+  }, [anyDrawerOpen])
 
   // Far-left subtle vertical scroll readout (00 -> 99)
   useEffect(() => {
@@ -97,7 +112,20 @@ export default function App() {
   const handleRevealStart = useCallback(() => setRevealed(true), [])
   const handleLoaderDone = useCallback(() => setLoaderDone(true), [])
   const handleToggleLamp = useCallback(() => setLampOn((v) => !v), [])
+  const handleSelectLoop = useCallback((item: LoopItem) => {
+    setApiModule(null)
+    setDrawerItem(item)
+  }, [])
   const handleCloseDrawer = useCallback(() => setDrawerItem(null), [])
+  const handleSelectApiModule = useCallback((mod: ApiModuleSpec) => {
+    setDrawerItem(null)
+    setApiModule(mod)
+  }, [])
+  const handleCloseApiDrawer = useCallback(() => setApiModule(null), [])
+  const handleOpenFirstApi = useCallback(() => {
+    setDrawerItem(null)
+    setApiModule(API_MODULES[0])
+  }, [])
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--paper)] text-[var(--ink)]">
@@ -132,7 +160,7 @@ export default function App() {
 
           <nav
             aria-label="页面导航"
-            className="pointer-events-auto flex items-center gap-3.5 sm:gap-5 font-mono-editorial text-[12px] text-[var(--ink-muted)]"
+            className="pointer-events-auto flex items-center gap-2.5 sm:gap-5 font-mono-editorial text-[11.5px] sm:text-[12px] text-[var(--ink-muted)]"
           >
             <a href="#loops" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
               闭环
@@ -142,6 +170,9 @@ export default function App() {
             </a>
             <a href="#ledger" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
               网站
+            </a>
+            <a href="#api" className="cursor-target hover:text-[var(--ink)] transition-colors whitespace-nowrap">
+              接口
             </a>
             <a
               href="https://github.com/sup-lh/miutenn-social-playbook"
@@ -177,18 +208,24 @@ export default function App() {
         <HeroStage revealed={revealed} lampOn={lampOn} onToggleLamp={handleToggleLamp} />
 
         <Suspense fallback={null}>
-          <LoopWorksSection onSelect={setDrawerItem} />
+          <LoopWorksSection onSelect={handleSelectLoop} />
           <ChronicleSection />
-          <FooterSection />
+          <ApiReferenceSection onSelectModule={handleSelectApiModule} />
+          <FooterSection onOpenApiDrawer={handleOpenFirstApi} />
         </Suspense>
       </main>
 
-      {/* Right Slide-Over Pure White Reading Drawer */}
+      {/* Right Slide-Over Pure White Reading Drawers */}
       <Suspense fallback={null}>
         <DetailDrawer
           item={drawerItem}
           onClose={handleCloseDrawer}
-          onSelect={setDrawerItem}
+          onSelect={handleSelectLoop}
+        />
+        <ApiDrawer
+          moduleSpec={apiModule}
+          onClose={handleCloseApiDrawer}
+          onSelect={handleSelectApiModule}
         />
       </Suspense>
     </div>
