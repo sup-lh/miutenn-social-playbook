@@ -270,26 +270,10 @@ body {
   .hero-butter-accent::after,
   .pen-stroke,
   .scene-wire-active,
-  .scene-reel-spin,
-  .diorama-rail-flow,
-  .diorama-rail-flow-slow {
+  .scene-reel-spin {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     transform: none !important;
     opacity: 1 !important;
   }
-}
-
-@keyframes dioramaFlow {
-  to {
-    stroke-dashoffset: -32;
-  }
-}
-
-.diorama-rail-flow {
-  animation: dioramaFlow 1.8s linear infinite;
-}
-
-.diorama-rail-flow-slow {
-  animation: dioramaFlow 2.6s linear infinite;
 }

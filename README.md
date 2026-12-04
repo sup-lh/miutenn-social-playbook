@@ -3,8 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#一图看懂-25d-全链路闭环">2.5D 全链路闭环</a> &nbsp;·&nbsp;
-  <a href="#交互式瑞士网格纸手册预览">交互式网站预览</a> &nbsp;·&nbsp;
+  <a href="#交互式瑞士网格纸手册预览">网站预览</a> &nbsp;·&nbsp;
   <a href="#四大核心闭环与架构决策">四大核心闭环</a> &nbsp;·&nbsp;
   <a href="#meta-api-v250-实测资产底座">Meta v25.0 底座</a> &nbsp;·&nbsp;
   <a href="#本地运行与快速验证">本地运行</a> &nbsp;·&nbsp;
@@ -15,37 +14,14 @@
 
 ---
 
-## 一图看懂 2.5D 全链路闭环
-
-<p align="center">
-  <img src="assets/readme/section-loop.svg" width="100%" alt="01 · 一图看懂 2.5D 全链路闭环" />
-</p>
-
-把整个社媒自动化增长系统绘制为一座 **2.5D 立体等轴测微缩闭环场景**（本地运行网站即可悬浮/点击任意工位或按 `← / →` 联动闭环流向光点与工位详解）：
-
-<p align="center">
-  <img src="assets/readme/closed-loop-25d.png" width="100%" alt="Miutenn 2.5D 立体等轴测全链路闭环微缩场景：01 Google Drive 胶片素材仓 → 02 飞书 4 表磨砂玻璃中台 → 03 新加坡炭黑云端双发主机 → 04 四素材 10 到 50 美元赛马柱与发光玻璃展示柜落地页 → 05 双色光纤数据回流与爆款裂变" />
-</p>
-
-| 工位 | 模块代号 | 业务职责与核心动作 | 关键工程边界与护栏 |
-| :--- | :--- | :--- | :--- |
-| **01** | `DRIVE` | **Google Drive 素材仓**：按日期子目录轮询 `GrokBot视频交付` 的 11–27 MB 英文展示柜成片 | 唯一大文件仓库；自动拦截带 `muted` 的无声废片；**永不上传飞书** |
-| **02** | `FEISHU` | **飞书 4 表中台**：`T1 素材排期` / `T2 赛马广告组` / `T3 单素材监测` / `T4 执行日志` | Gemini 多模态自动生成英文文案，运营一键勾选过审，**阶段一零自建 Web 后台** |
-| **03** | `WORKER` | **新加坡云端双发网关**：临时托管公网 HTTPS MP4 直链，并行发布 FB Page 与 IG Reels | 使用永不过期 System User Token (`v25.0`)；日更 1–3 条，单素材 ID 仅发一次 |
-| **04** | `RACE` | **`$10→$50` 四素材赛马**：凑齐 4 条合规单视频/单图即建 `$10/d` 广告组（`SHOP_NOW`） | 严禁轮播图；Pixel 绑定 `INITIATED_CHECKOUT`；3–7 天后胜出爆款扩至 `$50/d` |
-| **05** | `LOOP` | **双线回流与爆款裂变**：每日独立写回自然流与投流数据至飞书，劣质停投记因 | 自然流（Views/Reach）与投流（Spend/LPV）分库隔离；爆款触发 `V1 → V1-1` 再入库 |
-
----
-
 ## 交互式瑞士网格纸手册预览
 
-本项目本身是一套基于 **Swiss Paper Editorial（瑞士网格纸编辑体）** 构建的可运行交互式工程手册，包含自适应素纸开场扉页、可点击点亮 LED 灯带的玻璃展示柜插画、交互式 2.5D 闭环测试台以及右侧滑入式深度抽屉：
+本项目是一套基于 **Swiss Paper Editorial（瑞士网格纸编辑体）** 构建的可运行交互式工程手册，包含自适应素纸开场扉页、可点击点亮 LED 灯带的玻璃展示柜插画，以及右侧滑入式深度抽屉：
 
 <p align="center">
   <img src="assets/readme/site-showcase.png" width="100%" alt="Miutenn Social Loop 交互式瑞士网格纸编辑体网站首屏预览" />
 </p>
 
-- **交互式 2.5D 闭环场景 (`#apparatus`)**：支持悬浮或点击图中 5 座立体工位、底部节点条或键盘 `← / → / 1–5`，实时联动顺时针光流脉冲与逐工位业务详解。
 - **原位点亮交互体验**：点击 Hero 区策展小人或玻璃展示柜可即时切换柜内暖光 LED；下方 4 大闭环章节支持右侧无背景渗漏滚动抽屉查阅完整接口与落地方案。
 - **全端零溢出适配**：严格覆盖 `360px / 390px / 744px / 820px / 1440px` 五端断点，移动端保留 100% 原生惯性滚动。
 
@@ -54,7 +30,7 @@
 ## 四大核心闭环与架构决策
 
 <p align="center">
-  <img src="assets/readme/section-modules.svg" width="100%" alt="02 · 四大核心闭环与 Meta v25.0 实测底座" />
+  <img src="assets/readme/section-modules.svg" width="100%" alt="01 · 四大核心闭环与 Meta v25.0 实测底座" />
 </p>
 
 | 闭环章节 | 核心痛点与破局方案 | 落地结论 |
@@ -98,7 +74,7 @@
 ## 本地运行与快速验证
 
 <p align="center">
-  <img src="assets/readme/section-start.svg" width="100%" alt="03 · 本地运行、接口文档与脱敏声明" />
+  <img src="assets/readme/section-start.svg" width="100%" alt="02 · 本地运行、接口文档与脱敏声明" />
 </p>
 
 ### 1. 启动交互式 Playbook 站点
@@ -132,16 +108,14 @@ curl -sS -G "https://graph.facebook.com/v25.0/me" \
 
 ```text
 miutenn-social-playbook/
-├── assets/readme/                  # README 原生瑞士网格纸 SVG 与 @2x 高清实测图
+├── assets/readme/                  # README 原生瑞士网格纸 SVG 与站点实拍图
 │   ├── hero.svg
-│   ├── closed-loop-25d.png         # 2.5D 等轴测全链路闭环装置高清图
-│   ├── site-showcase.png           # 交互式站点首屏实拍图
+│   ├── site-showcase.png
 │   └── section-*.svg
 ├── docs/
 │   └── meta-api-reference.md       # 脱敏版 Meta Graph & Marketing API v25.0 接口手册
 ├── src/
-│   ├── assets/                     # 2.5D 立体等轴测闭环微缩场景底图
-│   ├── components/                 # ClosedLoopIsoSection / HeroStage / LoopWorks / Drawer
+│   ├── components/                 # HeroStage / LoopWorks / Chronicle / DetailDrawer
 │   ├── data/playbookData.ts        # 结构化复盘数据与脱敏资产台账
 │   └── visuals/DrawerVisuals.tsx   # 抽屉内嵌高精度示意图
 └── README.md

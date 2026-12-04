@@ -9,7 +9,7 @@
   <rect x="2" y="2" width="1196" height="108" rx="10" fill="#FDFDFB" stroke="#141414" stroke-opacity="0.15" stroke-width="1.4"/>
   <rect x="2" y="2" width="1196" height="108" rx="10" fill="url(#g3)"/>
   <rect x="34" y="30" width="52" height="52" rx="8" fill="#FFE382" stroke="#141414" stroke-width="1.5"/>
-  <text x="60" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#141414">03</text>
+  <text x="60" y="64" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#141414">02</text>
   <text x="108" y="52" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="26" font-weight="700" fill="#141414">本地运行、接口文档与脱敏声明</text>
   <text x="108" y="84" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="18" fill="#4A4A4A">Vite 6 + React 19 + TypeScript 5.8 · 零明文密钥与隐私信息 · 开箱即跑</text>
   <text x="1164" y="63" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600" fill="#767676">QUICK START &amp; DOCS</text>

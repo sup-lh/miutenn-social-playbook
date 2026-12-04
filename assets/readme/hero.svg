@@ -44,7 +44,7 @@
     <g transform="translate(56, 326)">
       <rect x="0" y="0" width="218" height="40" rx="6" fill="#F8F7F2" stroke="#141414" stroke-opacity="0.18" stroke-width="1.2"/>
       <circle cx="20" cy="20" r="5" fill="#FF6B1A"/>
-      <text x="36" y="27" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="600" fill="#141414">2.5D 等轴测闭环图</text>
+      <text x="36" y="27" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="18" font-weight="600" fill="#141414">全链路增长蓝图</text>
 
       <rect x="234" y="0" width="222" height="40" rx="6" fill="#F8F7F2" stroke="#141414" stroke-opacity="0.18" stroke-width="1.2"/>
       <rect x="248" y="13" width="14" height="14" rx="3" fill="#FFE382" stroke="#141414" stroke-width="1.2"/>
